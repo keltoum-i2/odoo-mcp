@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        ssi.reception has been merged into ssi.pop.site as the field
+        reception_state (ok / nok).  This file keeps a redirect action
+        so that any bookmarked menu entry opens the POP list instead.
+    -->
+    <record id="ssi_reception_action" model="ir.actions.act_window">
+        <field name="name">Réception (→ Sites POP)</field>
+        <field name="res_model">ssi.pop.site</field>
+        <field name="view_mode">tree,kanban,form</field>
+    </record>
+
+</odoo>

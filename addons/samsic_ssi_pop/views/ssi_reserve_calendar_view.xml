@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vue calendrier des réserves tuyauterie SSI -->
+        <record id="ssi_reserve_tuyauterie_view_calendar" model="ir.ui.view">
+            <field name="name">ssi.reserve.tuyauterie.view.calendar</field>
+            <field name="model">ssi.reserve.tuyauterie</field>
+            <field name="arch" type="xml">
+               <calendar
+                    string="Interventions SSI"
+                    date_start="date_intervention"
+                    color="color"
+                    mode="month"
+                    quick_add="False"
+                >
+                    <field name="name"/>
+                    <field name="pop_id"/>
+                    <field name="responsable_id"/>
+                    <field name="etat_criticite" filters="1"/>
+                    <field name="state" filters="1"/>
+                </calendar>
+            </field>
+        </record>
+
+    </data>
+</odoo> 

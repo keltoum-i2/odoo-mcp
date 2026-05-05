@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Cron : Alerte bouteilles gaz vides (7 jours) -->
+        <record id="ssi_cron_gaz_vide_alert" model="ir.cron">
+            <field name="name">SSI – Alerte Gaz Vide 7j</field>
+            <field name="model_id" ref="model_ssi_pop_site"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_gaz_vide_alert()</field>
+            <field name="interval_number">7</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="samsic_ssi_pop.Dashboard" owl="1">
+        <div class="o_ssi_dashboard">
+            <div class="o_ssi_dashboard_header">
+                <h2>Tableau de bord SSI POP INWI</h2>
+                <div class="o_ssi_filters">
+                    <select class="form-select form-select-sm d-inline-block w-auto me-2"
+                            t-on-change="onZoneChange">
+                        <option value="">Toutes les zones</option>
+                        <t t-if="state.data">
+                            <t t-foreach="state.data.zones" t-as="zone" t-key="zone.id">
+                                <option t-att-value="zone.id"><t t-esc="zone.name"/></option>
+                            </t>
+                        </t>
+                    </select>
+                    <select class="form-select form-select-sm d-inline-block w-auto"
+                            t-on-change="onTypeChange">
+                        <option value="">Tous les types</option>
+                        <t t-if="state.data">
+                            <t t-foreach="state.data.types" t-as="tp" t-key="tp.id">
+                                <option t-att-value="tp.id"><t t-esc="tp.code"/></option>
+                            </t>
+                        </t>
+                    </select>
+                    <select class="form-select form-select-sm d-inline-block w-auto ms-2"
+                            t-on-change="onStatutChange">
+                        <option value="">Tous les statuts</option>
+                        <option value="ok">OK</option>
+                        <option value="nok">NOK</option>
+                    </select>
+                </div>
+            </div>
+           
+            <t t-if="state.loading">
+                <div class="text-center p-5">
+                    <i class="fa fa-spinner fa-spin fa-3x"/>
+                    <p class="mt-2">Chargement...</p>
+                </div>
+            </t>
+
+            <t t-if="!state.loading and state.data">
+                <!-- KPI Tiles -->
+                <div class="o_ssi_kpi_row">
+                    <t t-foreach="state.data.kpis" t-as="kpi" t-key="kpi.key">
+                        <div class="o_ssi_kpi_tile" t-on-click="() => this.openPopList(kpi.key)">
+                            <div class="o_ssi_kpi_title"><t t-esc="kpi.label"/></div>
+                            <div class="o_ssi_kpi_value">
+                                <span class="o_ssi_kpi_count"><t t-esc="kpi.count"/></span>
+                                <span class="o_ssi_kpi_total">/ <t t-esc="kpi.total"/></span>
+                            </div>
+                            <div class="progress o_ssi_kpi_progress">
+                                <div t-attf-class="progress-bar #{getProgressClass(getPercentage(kpi.count, kpi.total))}"
+                                     role="progressbar"
+                                     t-attf-style="width: #{getPercentage(kpi.count, kpi.total)}%"
+                                     t-att-aria-valuenow="getPercentage(kpi.count, kpi.total)"
+                                     aria-valuemin="0" aria-valuemax="100">
+                                    <t t-esc="getPercentage(kpi.count, kpi.total)"/>%
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Conformite chain -->
+                <div class="o_ssi_conformite_section mt-4">
+                    <h4>Analyse — Chemin vers le Statut Global OK</h4>
+                    <div class="o_ssi_chain">
+
+                        <!-- Détection -->
+                        <div t-attf-class="o_ssi_chain_block o_ssi_chain_block_wide #{getConformiteClass(state.data.conformite.detection_statut_ok, state.data.conformite.total)}"
+                             t-on-click="() => this.openPopList('detection_statut_ok')">
+                            <div class="o_ssi_chain_block_label">Détection</div>
+                            <div class="o_ssi_chain_block_value">
+                                <t t-esc="state.data.conformite.detection_statut_ok"/>
+                                <span class="o_ssi_chain_block_denom">/<t t-esc="state.data.conformite.total"/></span>
+                            </div>
+                            <div class="o_ssi_chain_block_pct">
+                                <t t-esc="getPercentage(state.data.conformite.detection_statut_ok, state.data.conformite.total)"/>%
+                            </div>
+                            <hr class="o_ssi_chain_divider"/>
+                            <div class="o_ssi_chain_sub">
+                                <div class="o_ssi_chain_sub_item"
+                                     t-on-click.stop="() => this.openPopList('detection_install_ok')">
+                                    <span t-attf-class="badge #{getSubBadgeClass(state.data.conformite.detection_installation_ok, state.data.conformite.total)}">
+                                        Install. <t t-esc="state.data.conformite.detection_installation_ok"/>/<t t-esc="state.data.conformite.total"/>
+                                    </span>
+                                </div>
+                                <div class="o_ssi_chain_sub_sep">·</div>
+                                <div class="o_ssi_chain_sub_item"
+                                     t-on-click.stop="() => this.openPopList('detection_mes_ok')">
+                                    <span t-attf-class="badge #{getSubBadgeClass(state.data.conformite.detection_mes_ok, state.data.conformite.total)}">
+                                        MES <t t-esc="state.data.conformite.detection_mes_ok"/>/<t t-esc="state.data.conformite.total"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="o_ssi_chain_op">×</div>
+
+                        <!-- Extinction -->
+                        <div t-attf-class="o_ssi_chain_block o_ssi_chain_block_wide #{getConformiteClass(state.data.conformite.extinction_statut_ok, state.data.conformite.total)}"
+                             t-on-click="() => this.openPopList('extinction_statut_ok')">
+                            <div class="o_ssi_chain_block_label">Extinction</div>
+                            <div class="o_ssi_chain_block_value">
+                                <t t-esc="state.data.conformite.extinction_statut_ok"/>
+                                <span class="o_ssi_chain_block_denom">/<t t-esc="state.data.conformite.total"/></span>
+                            </div>
+                            <div class="o_ssi_chain_block_pct">
+                                <t t-esc="getPercentage(state.data.conformite.extinction_statut_ok, state.data.conformite.total)"/>%
+                            </div>
+                            <hr class="o_ssi_chain_divider"/>
+                            <div class="o_ssi_chain_sub">
+                                <div class="o_ssi_chain_sub_item"
+                                     t-on-click.stop="() => this.openPopList('extinction_tuy_ok')">
+                                    <span t-attf-class="badge #{getSubBadgeClass(state.data.conformite.install_tuyauterie_ok, state.data.conformite.total)}">
+                                        Tuyaut. <t t-esc="state.data.conformite.install_tuyauterie_ok"/>/<t t-esc="state.data.conformite.total"/>
+                                    </span>
+                                </div>
+                                <div class="o_ssi_chain_sub_sep">·</div>
+                                <div class="o_ssi_chain_sub_item"
+                                     t-on-click.stop="() => this.openPopList('branchement_ok')">
+                                    <span t-attf-class="badge #{getSubBadgeClass(state.data.conformite.branchement_ok, state.data.conformite.total)}">
+                                        Branch. <t t-esc="state.data.conformite.branchement_ok"/>/<t t-esc="state.data.conformite.total"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="o_ssi_chain_op">×</div>
+
+                        <!-- Supervision réseau -->
+                        <div t-attf-class="o_ssi_chain_block o_ssi_chain_block_wide #{getConformiteClass(state.data.conformite.etat_supervision_ok, state.data.conformite.total)}"
+                             t-on-click="() => this.openPopList('etat_supervision_ok')">
+                            <div class="o_ssi_chain_block_label">Supervision réseau</div>
+                            <div class="o_ssi_chain_block_value">
+                                <t t-esc="state.data.conformite.etat_supervision_ok"/>
+                                <span class="o_ssi_chain_block_denom">/<t t-esc="state.data.conformite.total"/></span>
+                            </div>
+                            <div class="o_ssi_chain_block_pct">
+                                <t t-esc="getPercentage(state.data.conformite.etat_supervision_ok, state.data.conformite.total)"/>%
+                            </div>
+                            <hr class="o_ssi_chain_divider"/>
+                            <div class="o_ssi_chain_sub">
+                                <div class="o_ssi_chain_sub_item"
+                                     t-on-click.stop="() => this.openPopList('plan_reseau_ok')">
+                                    <span t-attf-class="badge #{getSubBadgeClass(state.data.conformite.plan_reseau_ok, state.data.conformite.total)}">
+                                        Plan réseau <t t-esc="state.data.conformite.plan_reseau_ok"/>/<t t-esc="state.data.conformite.total"/>
+                                    </span>
+                                </div>
+                                <div class="o_ssi_chain_sub_sep">·</div>
+                                <div class="o_ssi_chain_sub_item"
+                                     t-on-click.stop="() => this.openPopList('supervision_ok')">
+                                    <span t-attf-class="badge #{getSubBadgeClass(state.data.conformite.etat_connecte_ok, state.data.conformite.total)}">
+                                        Connexion <t t-esc="state.data.conformite.etat_connecte_ok"/>/<t t-esc="state.data.conformite.total"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="o_ssi_chain_op">=</div>
+
+                        <!-- Statut Global -->
+                        <div t-attf-class="o_ssi_chain_block o_ssi_chain_block_wide o_ssi_chain_result #{getConformiteClass(state.data.conformite.statut_global_ok, state.data.conformite.total)}"
+                             t-on-click="() => this.openPopList('ok')">
+                            <div class="o_ssi_chain_block_label">Statut Global</div>
+                            <div class="o_ssi_chain_block_value">
+                                <t t-esc="state.data.conformite.statut_global_ok"/>
+                                <span class="o_ssi_chain_block_denom">/<t t-esc="state.data.conformite.total"/></span>
+                            </div>
+                            <div class="o_ssi_chain_block_pct">
+                                <t t-esc="getPercentage(state.data.conformite.statut_global_ok, state.data.conformite.total)"/>%
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Cross table by type POP -->
+                <div class="o_ssi_table_section mt-4">
+                    <h4>Détail par type de POP</h4>
+                    <table class="table table-bordered table-sm table-hover text-center">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Type POP</th>
+                                <th>Total</th>
+                                <th>Détect. Install.</th>
+                                <th>Détect. MES</th>
+                                <th>Extinct. Tuy.</th>
+                                <th>Branchement</th>
+                                <th>Supervision</th>
+                                <th>Plans</th>
+                                <th>Réception</th>
+                                <th>Global OK</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="state.data.type_rows" t-as="row" t-key="row.type">
+                                <tr>
+                                    <td><strong><t t-esc="row.label"/></strong></td>
+                                    <td><t t-esc="row.total"/></td>
+                                    <td><t t-esc="row.detection_install"/></td>
+                                    <td><t t-esc="row.detection_mes"/></td>
+                                    <td><t t-esc="row.extinction_tuy"/></td>
+                                    <td><t t-esc="row.branchement"/></td>
+                                    <td><t t-esc="row.supervision"/></td>
+                                    <td><t t-esc="row.plans"/></td>
+                                    <td><t t-esc="row.reception_ok"/></td>
+                                    <td>
+                                        <span t-attf-class="badge #{row.global_ok == row.total and row.total > 0 ? 'text-bg-success' : 'text-bg-secondary'}">
+                                            <t t-esc="row.global_ok"/>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <tfoot>
+                            <tr class="table-secondary fw-bold">
+                                <td>TOTAL</td>
+                                <td><t t-esc="state.data.totals.total"/></td>
+                                <td><t t-esc="state.data.totals.detection_install"/></td>
+                                <td><t t-esc="state.data.totals.detection_mes"/></td>
+                                <td><t t-esc="state.data.totals.extinction_tuy"/></td>
+                                <td><t t-esc="state.data.totals.branchement"/></td>
+                                <td><t t-esc="state.data.totals.supervision"/></td>
+                                <td><t t-esc="state.data.totals.plans"/></td>
+                                <td><t t-esc="state.data.totals.reception_ok"/></td>
+                                <td><t t-esc="state.data.totals.global_ok"/></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- POP NOK list & Reserves critiques -->
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="o_ssi_nok_section">
+                            <h5>
+                                LES 50 1er POP NOK
+                                <span class="badge text-bg-danger ms-2"
+                                      t-on-click="() => this.openPopList('nok')">
+                                    <t t-esc="state.data.nok_pops.length"/>
+                                </span>
+                            </h5>
+                            <ul class="list-group list-group-flush o_ssi_nok_list">
+                                <t t-foreach="state.data.nok_pops.slice(0, 20)" t-as="pop" t-key="pop.id">
+                                    <li class="list-group-item list-group-item-action d-flex justify-content-between"
+                                        t-on-click="() => this.action.doAction({type: 'ir.actions.act_window', res_model: 'ssi.pop.site', res_id: pop.id, views: [[false, 'form']]})">
+                                        <span><t t-esc="pop.name"/></span>
+                                        <span class="text-muted"><t t-esc="pop.zone"/></span>
+                                    </li>
+                                </t>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="o_ssi_reserves_section">
+                            <h5>
+                                Réserves Critiques Ouvertes
+                                <span class="badge text-bg-warning ms-2"
+                                      t-on-click="openReservesCritiques">
+                                    <t t-esc="state.data.reserves_critiques"/>
+                                </span>
+                            </h5>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+
+</templates>

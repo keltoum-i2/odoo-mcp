@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_supervision_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page" style="font-size: 10px;">
+                    <h2 class="text-center">État Supervision Réseau – SSI POP INWI</h2>
+                    <p class="text-center text-muted">
+                        Généré le <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/>
+                    </p>
+
+                    <table class="table table-bordered table-sm text-center">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>POP</th>
+                                <th>Zone</th>
+                                <th>IP</th>
+                                <th>METRO</th>
+                                <th>Port</th>
+                                <th>Plan Réseau</th>
+                                <th>Racc. PING</th>
+                                <th>PING Port</th>
+                                <th>PING TFNET</th>
+                                <th>Statut PING</th>
+                                <th>Port 10100</th>
+                                <th>Connecté</th>
+                                <th>Global</th>
+                                <th>Commentaire</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs.sorted(key=lambda s: (s.zone_id.name or '', s.name or ''))" t-as="sup">
+                                <tr t-attf-class="#{sup.etat_supervision == 'nok' and 'table-danger' or 'table-success'}">
+                                    <td><t t-esc="sup.name"/></td>
+                                    <td><t t-esc="sup.zone_id.name"/></td>
+                                    <td><t t-esc="sup.adresse_ip"/></td>
+                                    <td><t t-esc="sup.metro"/></td>
+                                    <td><t t-esc="sup.port"/></td>
+                                    <td><t t-esc="sup.plan_reseau and sup.plan_reseau.upper()"/></td>
+                                    <td><t t-esc="sup.raccordement_ping and sup.raccordement_ping.upper()"/></td>
+                                    <td><t t-esc="sup.ping_cote_port and sup.ping_cote_port.upper()"/></td>
+                                    <td><t t-esc="sup.ping_cote_tfnet and sup.ping_cote_tfnet.upper()"/></td>
+                                    <td><strong><t t-esc="sup.statut_ping and sup.statut_ping.upper()"/></strong></td>
+                                    <td><t t-esc="sup.port_10100_30001 and sup.port_10100_30001.upper()"/></td>
+                                    <td><t t-esc="sup.etat_connecte and sup.etat_connecte.upper()"/></td>
+                                    <td><strong><t t-esc="sup.etat_supervision and sup.etat_supervision.upper()"/></strong></td>
+                                    <td style="text-align:left;"><t t-esc="sup.commentaire or ''"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

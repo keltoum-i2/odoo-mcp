@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ssi.plan.pop supprimé : données intégrées dans ssi.pop.site -->
+    <!-- L'action Plans redirige vers la liste des sites POP -->
+    <record id="ssi_plan_pop_action" model="ir.actions.act_window">
+        <field name="name">Plans POP</field>
+        <field name="res_model">ssi.pop.site</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

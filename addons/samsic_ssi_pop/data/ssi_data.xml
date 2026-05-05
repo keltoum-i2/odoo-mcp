@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ================================================================ -->
+        <!--                    ZONES D'INTERVENTION (8)                      -->
+        <!-- ================================================================ -->
+        <record id="zone_agadir" model="ssi.zone">
+            <field name="name">Agadir</field>
+            <field name="code">AGADIR</field>
+        </record>
+        <record id="zone_casablanca" model="ssi.zone">
+            <field name="name">Casablanca</field>
+            <field name="code">CASA</field>
+        </record>
+        <record id="zone_laayoune" model="ssi.zone">
+            <field name="name">Laayoune</field>
+            <field name="code">LAAYOUNE</field>
+        </record>
+        <record id="zone_marrakech" model="ssi.zone">
+            <field name="name">Marrakech</field>
+            <field name="code">MARRAKECH</field>
+        </record>
+        <record id="zone_meknes" model="ssi.zone">
+            <field name="name">Meknès</field>
+            <field name="code">MEKNES</field>
+        </record>
+        <record id="zone_oujda" model="ssi.zone">
+            <field name="name">Oujda</field>
+            <field name="code">OUJDA</field>
+        </record>
+        <record id="zone_rabat" model="ssi.zone">
+            <field name="name">Rabat</field>
+            <field name="code">RABAT</field>
+        </record>
+        <record id="zone_tanger" model="ssi.zone">
+            <field name="name">Tanger</field>
+            <field name="code">TANGER</field>
+        </record>
+
+        <!-- ================================================================ -->
+        <!--                     TYPES DE POP (6)                             -->
+        <!-- ================================================================ -->
+        <record id="type_pop_mco" model="ssi.type.pop">
+            <field name="code">MCO</field>
+            <field name="name">Maintenance en Condition Opérationnelle</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="type_pop_one" model="ssi.type.pop">
+            <field name="code">ONE</field>
+            <field name="name">Opérateur National d'Électricité</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="type_pop_oncf" model="ssi.type.pop">
+            <field name="code">ONCF</field>
+            <field name="name">Office National des Chemins de Fer</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="type_pop_b2b" model="ssi.type.pop">
+            <field name="code">B2B</field>
+            <field name="name">Sites Business-to-Business</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="type_pop_dc" model="ssi.type.pop">
+            <field name="code">DC</field>
+            <field name="name">Data Center</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="type_pop_autre" model="ssi.type.pop">
+            <field name="code">Autre</field>
+            <field name="name">Autres types de sites</field>
+            <field name="sequence">60</field>
+        </record>
+
+        <!-- ================================================================ -->
+        <!--              SITES POP / DC – ZONE AGADIR (6)                    -->
+        <!-- ================================================================ -->
+        <record id="pop_aam_one" model="ssi.pop.site">
+            <field name="name">AAM-ONE</field>
+            <field name="zone_id" ref="zone_agadir"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_aga_mco" model="ssi.pop.site">
+            <field name="name">AGA-MCO</field>
+            <field name="zone_id" ref="zone_agadir"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_aga_one2" model="ssi.pop.site">
+            <field name="name">AGA-ONE2</field>
+            <field name="zone_id" ref="zone_agadir"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_fty_one" model="ssi.pop.site">
+            <field name="name">FTY-ONE</field>
+            <field name="zone_id" ref="zone_agadir"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_gla_one" model="ssi.pop.site">
+            <field name="name">GLA-ONE</field>
+            <field name="zone_id" ref="zone_agadir"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_glm_one" model="ssi.pop.site">
+            <field name="name">GLM-ONE</field>
+            <field name="zone_id" ref="zone_agadir"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+
+        <!-- ================================================================ -->
+        <!--            SITES POP / DC – ZONE CASABLANCA (27)                 -->
+        <!-- ================================================================ -->
+        <record id="pop_auda" model="ssi.pop.site">
+            <field name="name">AUDA</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_autre"/>
+        </record>
+        <record id="pop_ben_mco" model="ssi.pop.site">
+            <field name="name">BEN-MCO</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_ben_one" model="ssi.pop.site">
+            <field name="name">BEN-ONE</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_ber_mco" model="ssi.pop.site">
+            <field name="name">BER-MCO</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_ber_oncf" model="ssi.pop.site">
+            <field name="name">BER-ONCF</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_oncf"/>
+        </record>
+        <record id="pop_ber_one" model="ssi.pop.site">
+            <field name="name">BER-ONE</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_cas_nu" model="ssi.pop.site">
+            <field name="name">CAS-NU</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_autre"/>
+        </record>
+        <record id="pop_cas_one_rn" model="ssi.pop.site">
+            <field name="name">CAS-ONE-RN</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_casa_zenith" model="ssi.pop.site">
+            <field name="name">CASA-ZENITH</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_autre"/>
+        </record>
+        <record id="pop_hassan1_one" model="ssi.pop.site">
+            <field name="name">HASSAN1-ONE</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_jad_hassan2" model="ssi.pop.site">
+            <field name="name">JAD HASSAN 2</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_autre"/>
+        </record>
+        <record id="pop_jad_one" model="ssi.pop.site">
+            <field name="name">JAD-ONE</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_jorf_one" model="ssi.pop.site">
+            <field name="name">JORF-ONE</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_kho_one" model="ssi.pop.site">
+            <field name="name">KHO-ONE</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_madyouna_one" model="ssi.pop.site">
+            <field name="name">Madyouna-ONE</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_moh_mco" model="ssi.pop.site">
+            <field name="name">MOH-MCO</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_moh_one" model="ssi.pop.site">
+            <field name="name">MOH-ONE</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_oteo_1" model="ssi.pop.site">
+            <field name="name">OTEO-1</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_dc"/>
+        </record>
+        <record id="pop_oteo_2" model="ssi.pop.site">
+            <field name="name">OTEO-2</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_dc"/>
+        </record>
+        <record id="pop_rabat_center" model="ssi.pop.site">
+            <field name="name">Rabat center</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_autre"/>
+        </record>
+        <record id="pop_saf_mco" model="ssi.pop.site">
+            <field name="name">SAF-MCO</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_saf_one" model="ssi.pop.site">
+            <field name="name">SAF-ONE</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_sapino" model="ssi.pop.site">
+            <field name="name">SAPINO</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_b2b"/>
+        </record>
+        <record id="pop_setat_oncf1" model="ssi.pop.site">
+            <field name="name">SETAT-ONCF1</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_oncf"/>
+        </record>
+        <record id="pop_tme_one" model="ssi.pop.site">
+            <field name="name">TME-ONE</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_tzg_one" model="ssi.pop.site">
+            <field name="name">TZG-ONE</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_tzr_one" model="ssi.pop.site">
+            <field name="name">TZR-ONE</field>
+            <field name="zone_id" ref="zone_casablanca"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+
+        <!-- ================================================================ -->
+        <!--             SITES POP / DC – ZONE LAAYOUNE (9)                   -->
+        <!-- ================================================================ -->
+        <record id="pop_boj_one01" model="ssi.pop.site">
+            <field name="name">BOJ-ONE01</field>
+            <field name="zone_id" ref="zone_laayoune"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_boj_one02" model="ssi.pop.site">
+            <field name="name">BOJ-ONE02</field>
+            <field name="zone_id" ref="zone_laayoune"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_chb_one" model="ssi.pop.site">
+            <field name="name">CHB-ONE</field>
+            <field name="zone_id" ref="zone_laayoune"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_dak_mco" model="ssi.pop.site">
+            <field name="name">DAK-MCO</field>
+            <field name="zone_id" ref="zone_laayoune"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_dak_one01" model="ssi.pop.site">
+            <field name="name">DAK-ONE01</field>
+            <field name="zone_id" ref="zone_laayoune"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_dak_one02" model="ssi.pop.site">
+            <field name="name">DAK-ONE02</field>
+            <field name="zone_id" ref="zone_laayoune"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_laa_mco2" model="ssi.pop.site">
+            <field name="name">LAA-MCO2</field>
+            <field name="zone_id" ref="zone_laayoune"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_laa_one" model="ssi.pop.site">
+            <field name="name">LAA-ONE</field>
+            <field name="zone_id" ref="zone_laayoune"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_tnt_one" model="ssi.pop.site">
+            <field name="name">TNT-ONE</field>
+            <field name="zone_id" ref="zone_laayoune"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+
+        <!-- ================================================================ -->
+        <!--            SITES POP / DC – ZONE MARRAKECH (8)                   -->
+        <!-- ================================================================ -->
+        <record id="pop_bgu_oncf" model="ssi.pop.site">
+            <field name="name">BGU-ONCF</field>
+            <field name="zone_id" ref="zone_marrakech"/>
+            <field name="type_pop_id" ref="type_pop_oncf"/>
+        </record>
+        <record id="pop_bgu_one" model="ssi.pop.site">
+            <field name="name">BGU-ONE</field>
+            <field name="zone_id" ref="zone_marrakech"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_chc_one" model="ssi.pop.site">
+            <field name="name">CHC-ONE</field>
+            <field name="zone_id" ref="zone_marrakech"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_ess_mco" model="ssi.pop.site">
+            <field name="name">ESS-MCO</field>
+            <field name="zone_id" ref="zone_marrakech"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_mar_mco02" model="ssi.pop.site">
+            <field name="name">MAR-MCO02</field>
+            <field name="zone_id" ref="zone_marrakech"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_mar_one01" model="ssi.pop.site">
+            <field name="name">MAR-ONE01</field>
+            <field name="zone_id" ref="zone_marrakech"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_mar_one02" model="ssi.pop.site">
+            <field name="name">MAR-ONE02</field>
+            <field name="zone_id" ref="zone_marrakech"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_oua_one" model="ssi.pop.site">
+            <field name="name">OUA-ONE</field>
+            <field name="zone_id" ref="zone_marrakech"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+
+        <!-- ================================================================ -->
+        <!--              SITES POP / DC – ZONE MEKNES (11)                   -->
+        <!-- ================================================================ -->
+        <record id="pop_ahs_one" model="ssi.pop.site">
+            <field name="name">AHS-ONE</field>
+            <field name="zone_id" ref="zone_meknes"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_alf_one" model="ssi.pop.site">
+            <field name="name">ALF-ONE</field>
+            <field name="zone_id" ref="zone_meknes"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_azr_one" model="ssi.pop.site">
+            <field name="name">AZR-ONE</field>
+            <field name="zone_id" ref="zone_meknes"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_fez_mco" model="ssi.pop.site">
+            <field name="name">FEZ-MCO</field>
+            <field name="zone_id" ref="zone_meknes"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_fez_one" model="ssi.pop.site">
+            <field name="name">FEZ-ONE</field>
+            <field name="zone_id" ref="zone_meknes"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_ifr_one" model="ssi.pop.site">
+            <field name="name">IFR-ONE</field>
+            <field name="zone_id" ref="zone_meknes"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_kmr_one" model="ssi.pop.site">
+            <field name="name">KMR-ONE</field>
+            <field name="zone_id" ref="zone_meknes"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_mdl_one" model="ssi.pop.site">
+            <field name="name">MDL-ONE</field>
+            <field name="zone_id" ref="zone_meknes"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_mek_mco" model="ssi.pop.site">
+            <field name="name">MEK-MCO</field>
+            <field name="zone_id" ref="zone_meknes"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_mek_one" model="ssi.pop.site">
+            <field name="name">MEK-ONE</field>
+            <field name="zone_id" ref="zone_meknes"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_oli_one" model="ssi.pop.site">
+            <field name="name">OLI-ONE</field>
+            <field name="zone_id" ref="zone_meknes"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+
+        <!-- ================================================================ -->
+        <!--              SITES POP / DC – ZONE OUJDA (8)                     -->
+        <!-- ================================================================ -->
+        <record id="pop_aho_mco" model="ssi.pop.site">
+            <field name="name">AHO-MCO</field>
+            <field name="zone_id" ref="zone_oujda"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_bou_one" model="ssi.pop.site">
+            <field name="name">BOU-ONE</field>
+            <field name="zone_id" ref="zone_oujda"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_brk_one" model="ssi.pop.site">
+            <field name="name">BRK-ONE</field>
+            <field name="zone_id" ref="zone_oujda"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_grc_one" model="ssi.pop.site">
+            <field name="name">GRC-ONE</field>
+            <field name="zone_id" ref="zone_oujda"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_nad_mco" model="ssi.pop.site">
+            <field name="name">NAD-MCO</field>
+            <field name="zone_id" ref="zone_oujda"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_nad_one" model="ssi.pop.site">
+            <field name="name">NAD-ONE</field>
+            <field name="zone_id" ref="zone_oujda"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_ouj_mco" model="ssi.pop.site">
+            <field name="name">OUJ-MCO</field>
+            <field name="zone_id" ref="zone_oujda"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_ouj_one" model="ssi.pop.site">
+            <field name="name">OUJ-ONE</field>
+            <field name="zone_id" ref="zone_oujda"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+
+        <!-- ================================================================ -->
+        <!--              SITES POP / DC – ZONE RABAT (14)                    -->
+        <!-- ================================================================ -->
+        <record id="pop_ken_mco" model="ssi.pop.site">
+            <field name="name">KEN-MCO</field>
+            <field name="zone_id" ref="zone_rabat"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_ken_one" model="ssi.pop.site">
+            <field name="name">KEN-ONE</field>
+            <field name="zone_id" ref="zone_rabat"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_tnp_1" model="ssi.pop.site">
+            <field name="name">POP TNP 1</field>
+            <field name="zone_id" ref="zone_rabat"/>
+            <field name="type_pop_id" ref="type_pop_b2b"/>
+        </record>
+        <record id="pop_tnp_2" model="ssi.pop.site">
+            <field name="name">POP TNP 2</field>
+            <field name="zone_id" ref="zone_rabat"/>
+            <field name="type_pop_id" ref="type_pop_b2b"/>
+        </record>
+        <record id="pop_vsat" model="ssi.pop.site">
+            <field name="name">POP VSAT</field>
+            <field name="zone_id" ref="zone_rabat"/>
+            <field name="type_pop_id" ref="type_pop_b2b"/>
+        </record>
+        <record id="pop_rab_mco" model="ssi.pop.site">
+            <field name="name">RAB-MCO</field>
+            <field name="zone_id" ref="zone_rabat"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_rab_one" model="ssi.pop.site">
+            <field name="name">RAB-ONE</field>
+            <field name="zone_id" ref="zone_rabat"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_sea_one" model="ssi.pop.site">
+            <field name="name">SEA-ONE</field>
+            <field name="zone_id" ref="zone_rabat"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_sidi_kacem_oncf" model="ssi.pop.site">
+            <field name="name">Sidi Kacem-ONCF</field>
+            <field name="zone_id" ref="zone_rabat"/>
+            <field name="type_pop_id" ref="type_pop_oncf"/>
+        </record>
+        <record id="pop_sidi_slimane_oncf" model="ssi.pop.site">
+            <field name="name">Sidi Slimane-ONCF</field>
+            <field name="zone_id" ref="zone_rabat"/>
+            <field name="type_pop_id" ref="type_pop_oncf"/>
+        </record>
+        <record id="pop_sidi_taibi_oncf" model="ssi.pop.site">
+            <field name="name">Sidi Taibi-ONCF</field>
+            <field name="zone_id" ref="zone_rabat"/>
+            <field name="type_pop_id" ref="type_pop_oncf"/>
+        </record>
+        <record id="pop_sidi_yahia_oncf" model="ssi.pop.site">
+            <field name="name">Sidi yahia-ONCF</field>
+            <field name="zone_id" ref="zone_rabat"/>
+            <field name="type_pop_id" ref="type_pop_oncf"/>
+        </record>
+        <record id="pop_souk_larbaa_oncf" model="ssi.pop.site">
+            <field name="name">Souk larbaa-ONCF</field>
+            <field name="zone_id" ref="zone_rabat"/>
+            <field name="type_pop_id" ref="type_pop_oncf"/>
+        </record>
+        <record id="pop_tif_one" model="ssi.pop.site">
+            <field name="name">TIF-ONE</field>
+            <field name="zone_id" ref="zone_rabat"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+
+        <!-- ================================================================ -->
+        <!--              SITES POP / DC – ZONE TANGER (8)                    -->
+        <!-- ================================================================ -->
+        <record id="pop_asilah_oncf" model="ssi.pop.site">
+            <field name="name">Asilah-ONCF</field>
+            <field name="zone_id" ref="zone_tanger"/>
+            <field name="type_pop_id" ref="type_pop_oncf"/>
+        </record>
+        <record id="pop_far_one" model="ssi.pop.site">
+            <field name="name">FAR-ONE</field>
+            <field name="zone_id" ref="zone_tanger"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_lar_mco" model="ssi.pop.site">
+            <field name="name">LAR-MCO</field>
+            <field name="zone_id" ref="zone_tanger"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_lar_one" model="ssi.pop.site">
+            <field name="name">LAR-ONE</field>
+            <field name="zone_id" ref="zone_tanger"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_mel_one" model="ssi.pop.site">
+            <field name="name">MEL-ONE</field>
+            <field name="zone_id" ref="zone_tanger"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+        <record id="pop_tan_mco" model="ssi.pop.site">
+            <field name="name">TAN-MCO</field>
+            <field name="zone_id" ref="zone_tanger"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_tet_mco" model="ssi.pop.site">
+            <field name="name">TET-MCO</field>
+            <field name="zone_id" ref="zone_tanger"/>
+            <field name="type_pop_id" ref="type_pop_mco"/>
+        </record>
+        <record id="pop_tet_one" model="ssi.pop.site">
+            <field name="name">TET-ONE</field>
+            <field name="zone_id" ref="zone_tanger"/>
+            <field name="type_pop_id" ref="type_pop_one"/>
+        </record>
+
+    </data>
+</odoo>

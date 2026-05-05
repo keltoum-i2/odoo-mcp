@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============ Type POP : Form ============ -->
+    <record id="ssi_type_pop_view_form" model="ir.ui.view">
+        <field name="name">ssi.type.pop.form</field>
+        <field name="model">ssi.type.pop</field>
+        <field name="arch" type="xml">
+            <form string="Type de POP">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(ssi_pop_site_action)d" type="action"
+                                class="oe_stat_button" icon="fa-building"
+                                context="{'search_default_type_pop_id': active_id}">
+                            <field name="pop_count" widget="statinfo" string="POP"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============ Type POP : Tree ============ -->
+    <record id="ssi_type_pop_view_tree" model="ir.ui.view">
+        <field name="name">ssi.type.pop.tree</field>
+        <field name="model">ssi.type.pop</field>
+        <field name="arch" type="xml">
+            <tree string="Types de POP">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="pop_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ============ Type POP : Action ============ -->
+    <record id="ssi_type_pop_action" model="ir.actions.act_window">
+        <field name="name">Types de POP</field>
+        <field name="res_model">ssi.type.pop</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer un type de POP
+            </p>
+        </field>
+    </record>
+
+</odoo>

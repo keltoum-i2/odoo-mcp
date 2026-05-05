@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============ Zone : Form ============ -->
+    <record id="ssi_zone_view_form" model="ir.ui.view">
+        <field name="name">ssi.zone.form</field>
+        <field name="model">ssi.zone</field>
+        <field name="arch" type="xml">
+            <form string="Zone d'intervention">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(samsic_ssi_pop.ssi_pop_site_action)d" type="action"
+                                class="oe_stat_button" icon="fa-building"
+                                context="{'search_default_zone_id': active_id}">
+                            <field name="pop_count" widget="statinfo" string="POP"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="responsable_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============ Zone : Tree ============ -->
+    <record id="ssi_zone_view_tree" model="ir.ui.view">
+        <field name="name">ssi.zone.tree</field>
+        <field name="model">ssi.zone</field>
+        <field name="arch" type="xml">
+            <tree string="Zones d'intervention">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="responsable_id"/>
+                <field name="pop_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ============ Zone : Action ============ -->
+    <record id="ssi_zone_action" model="ir.actions.act_window">
+        <field name="name">Zones d'intervention</field>
+        <field name="res_model">ssi.zone</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer une zone d'intervention
+            </p>
+        </field>
+    </record>
+
+</odoo>

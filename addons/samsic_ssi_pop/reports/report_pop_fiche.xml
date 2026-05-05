@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_pop_fiche_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="pop">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Fiche POP : <t t-esc="pop.name"/></h2>
+
+                        <!-- Identification -->
+                        <table class="table table-bordered table-sm mt-3">
+                            <tr>
+                                <th width="30%">Code POP</th>
+                                <td><strong><t t-esc="pop.name"/></strong></td>
+                            </tr>
+                            <tr>
+                                <th>Zone d'intervention</th>
+                                <td><t t-esc="pop.zone_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <th>Type de POP</th>
+                                <td><t t-esc="pop.type_pop_id.code"/> – <t t-esc="pop.type_pop_id.name"/></td>
+                            </tr>
+                            <tr>
+                                <th>Statut Global</th>
+                                <td>
+                                    <span t-attf-style="display:inline-block;padding:2px 10px;border-radius:4px;font-weight:bold;font-size:90%;#{pop.statut_global == 'ok' and 'background-color:#198754;color:#fff;' or 'background-color:#dc3545;color:#fff;'}">
+                                        <t t-esc="pop.statut_global and pop.statut_global.upper()"/>
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Détection -->
+                        <h4 class="mt-4">Détection Incendie</h4>
+                        <table class="table table-bordered table-sm">
+                            <tr>
+                                <th width="40%">Installation</th>
+                                <td><t t-esc="pop.detection_installation and pop.detection_installation.upper()"/></td>
+                            </tr>
+                            <tr>
+                                <th>Mise en service</th>
+                                <td><t t-esc="pop.detection_mise_en_service and pop.detection_mise_en_service.upper()"/></td>
+                            </tr>
+                            <tr>
+                                <th>Statut Détection</th>
+                                <td>
+                                    <span t-attf-style="display:inline-block;padding:2px 10px;border-radius:4px;font-weight:bold;font-size:90%;#{pop.detection_statut == 'ok' and 'background-color:#198754;color:#fff;' or 'background-color:#dc3545;color:#fff;'}">
+                                        <t t-esc="pop.detection_statut and pop.detection_statut.upper()"/>
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Extinction -->
+                        <h4 class="mt-4">Extinction Incendie</h4>
+                        <table class="table table-bordered table-sm">
+                            <tr>
+                                <th width="40%">Installation + Tuyauterie</th>
+                                <td><t t-esc="pop.install_tuyauterie_bouteille and pop.install_tuyauterie_bouteille.upper()"/></td>
+                            </tr>
+                            <tr>
+                                <th>Branchement bouteille auto</th>
+                                <td><t t-esc="pop.branchement_bouteille and pop.branchement_bouteille.upper()"/></td>
+                            </tr>
+                            <tr>
+                                <th>Nécessite extension</th>
+                                <td><t t-esc="pop.necessite_extension and pop.necessite_extension.upper()"/></td>
+                            </tr>
+                            <tr t-if="pop.necessite_extension == 'ok'">
+                                <th>Extension faite</th>
+                                <td><t t-esc="pop.extension_faite and pop.extension_faite.upper()"/></td>
+                            </tr>
+                            <tr>
+                                <th>Nb bouteilles 60 kg</th>
+                                <td><t t-esc="pop.nb_bouteilles_60kg"/></td>
+                            </tr>
+                            <tr>
+                                <th>Nb bouteilles 20 kg</th>
+                                <td><t t-esc="pop.nb_bouteilles_20kg"/></td>
+                            </tr>
+                            <tr>
+                                <th>Quantité gaz (kg)</th>
+                                <td><t t-esc="pop.qte_gaz_kg"/></td>
+                            </tr>
+                            <tr>
+                                <th>Statut Extinction</th>
+                                <td>
+                                    <span t-attf-style="display:inline-block;padding:2px 10px;border-radius:4px;font-weight:bold;font-size:90%;#{pop.extinction_statut_global == 'ok' and 'background-color:#198754;color:#fff;' or 'background-color:#dc3545;color:#fff;'}">
+                                        <t t-esc="pop.extinction_statut_global and pop.extinction_statut_global.upper()"/>
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Réserves Tuyauterie -->
+                        <t t-if="pop.reserve_ids">
+                            <h4 class="mt-4">Réserves Tuyauterie (<t t-esc="len(pop.reserve_ids)"/>)</h4>
+                            <table class="table table-bordered table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Description</th>
+                                        <th>Catégorie</th>
+                                        <th>Criticité</th>
+                                        <th>État</th>
+                                        <th>Date constat</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="pop.reserve_ids" t-as="reserve">
+                                        <tr t-attf-class="#{reserve.etat_criticite == 'critique' and 'table-danger' or ''}">
+                                            <td><t t-esc="reserve.name"/></td>
+                                            <td><t t-esc="dict(reserve._fields['categorie'].selection).get(reserve.categorie, '') if reserve.categorie else ''"/></td>
+                                            <td><t t-esc="reserve.etat_criticite and reserve.etat_criticite.title()"/></td>
+                                            <td><t t-esc="dict(reserve._fields['state'].selection).get(reserve.state, '')"/></td>
+                                            <td><t t-esc="reserve.date_constat" t-options="{'widget': 'date'}"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <!-- Réception -->
+                        <h4 class="mt-4">Réception</h4>
+                        <table class="table table-bordered table-sm">
+                            <tr>
+                                <th width="40%">État Réception</th>
+                                <td>
+                                    <span t-attf-style="display:inline-block;padding:2px 10px;border-radius:4px;font-weight:bold;font-size:90%;#{pop.reception_state == 'ok' and 'background-color:#198754;color:#fff;' or 'background-color:#dc3545;color:#fff;'}">
+                                        <t t-esc="pop.reception_state and pop.reception_state.upper() or 'NOK'"/>
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Supervision Réseau (intégrée dans ssi.pop.site) -->
+                        <h4 class="mt-4">Supervision Réseau</h4>
+                        <table class="table table-bordered table-sm">
+                            <tr><th width="40%">Adresse IP</th><td><t t-esc="pop.adresse_ip or '—'"/></td></tr>
+                            <tr><th>METRO</th><td><t t-esc="pop.metro or '—'"/></td></tr>
+                            <tr><th>Port</th><td><t t-esc="pop.port or '—'"/></td></tr>
+                            <tr><th>Plan réseau</th><td><t t-esc="pop.plan_reseau and pop.plan_reseau.upper()"/></td></tr>
+                            <tr><th>Statut PING</th><td><t t-esc="pop.statut_ping and pop.statut_ping.upper()"/></td></tr>
+                            <tr><th>Port 10100/30001</th><td><t t-esc="pop.port_10100_30001 and pop.port_10100_30001.upper()"/></td></tr>
+                            <tr><th>État connecté</th><td><t t-esc="pop.etat_connecte and pop.etat_connecte.upper()"/></td></tr>
+                            <tr>
+                                <th>Supervision Globale</th>
+                                <td>
+                                    <span t-attf-style="display:inline-block;padding:2px 10px;border-radius:4px;font-weight:bold;font-size:90%;#{pop.etat_supervision == 'ok' and 'background-color:#198754;color:#fff;' or 'background-color:#dc3545;color:#fff;'}">
+                                        <t t-esc="pop.etat_supervision and pop.etat_supervision.upper()"/>
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Plans -->
+                        <h4 class="mt-4">Plan SSI</h4>
+                        <table class="table table-bordered table-sm">
+                            <tr>
+                                <th width="40%">Plans approuvés</th>
+                                <td>
+                                    <span t-attf-style="display:inline-block;padding:2px 10px;border-radius:4px;font-weight:bold;font-size:90%;#{pop.etat_plans_approuves == 'ok' and 'background-color:#198754;color:#fff;' or 'background-color:#dc3545;color:#fff;'}">
+                                        <t t-esc="pop.etat_plans_approuves and pop.etat_plans_approuves.upper() or 'NOK'"/>
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

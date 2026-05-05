@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Ajout du mode calendar à l'action existante -->
+        <record id="ssi_reserve_tuyauterie_action" model="ir.actions.act_window">
+            <field name="name">Réserves Tuyauterie</field>
+            <field name="res_model">ssi.reserve.tuyauterie</field>
+            <field name="view_mode">tree,kanban,form,calendar</field>
+            <field name="context">{'search_default_filter_ouvertes': 1}</field>
+        </record>
+
+        <!-- Lier la vue calendrier à l'action -->
+        <record id="ssi_reserve_tuyauterie_view_calendar_action" model="ir.actions.act_window.view">
+            <field name="sequence">40</field>
+            <field name="view_mode">calendar</field>
+            <field name="view_id" ref="ssi_reserve_tuyauterie_view_calendar"/>
+            <field name="act_window_id" ref="ssi_reserve_tuyauterie_action"/>
+        </record>
+
+    </data>
+</odoo>

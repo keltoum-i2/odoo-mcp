@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============ Menu racine ============ -->
+    <menuitem id="ssi_menu_root"
+              name="SSI POP INWI"
+              sequence="50"
+              web_icon="samsic_ssi_pop,static/description/icon.png"/>
+
+    <!-- ============ Tableau de bord ============ -->
+    <record id="ssi_dashboard_action" model="ir.actions.client">
+        <field name="name">Tableau de bord SSI</field>
+        <field name="tag">ssi_pop_dashboard</field>
+    </record>
+
+    <menuitem id="ssi_menu_dashboard"
+              name="Tableau de bord"
+              parent="ssi_menu_root"
+              action="ssi_dashboard_action"
+              sequence="10"/>
+
+    <!-- ============ Sites POP ============ -->
+    <menuitem id="ssi_menu_pop"
+              name="Sites POP"
+              parent="ssi_menu_root"
+              sequence="20"/>
+
+    <menuitem id="ssi_menu_pop_all"
+              name="Tous les sites"
+              parent="ssi_menu_pop"
+              action="ssi_pop_site_action"
+              sequence="10"/>
+
+    <menuitem id="ssi_menu_pop_by_zone"
+              name="Par zone"
+              parent="ssi_menu_pop"
+              action="ssi_pop_site_action_by_zone"
+              sequence="20"/>
+
+    <!-- ============ Réserves ============ -->
+    <menuitem id="ssi_menu_reserves"
+              name="Réserves"
+              parent="ssi_menu_root"
+              sequence="40"/>
+
+    <menuitem id="ssi_menu_reserves_tuyauterie"
+              name="Réserves Tuyauterie"
+              parent="ssi_menu_reserves"
+              action="ssi_reserve_tuyauterie_action"
+              sequence="10"/>
+
+    <!-- ============ Configuration ============ -->
+    <menuitem id="ssi_menu_config"
+              name="Configuration"
+              parent="ssi_menu_root"
+              sequence="90"
+              groups="samsic_ssi_pop.group_ssi_manager"/>
+
+    <menuitem id="ssi_menu_config_zones"
+              name="Zones d'intervention"
+              parent="ssi_menu_config"
+              action="ssi_zone_action"
+              sequence="10"/>
+
+    <menuitem id="ssi_menu_config_types"
+              name="Types de POP"
+              parent="ssi_menu_config"
+              action="ssi_type_pop_action"
+              sequence="15"/>
+
+    <menuitem id="ssi_menu_config_import"
+              name="Import Excel"
+              parent="ssi_menu_config"
+              action="ssi_wizard_import_excel_action"
+              sequence="20"/>
+
+</odoo>

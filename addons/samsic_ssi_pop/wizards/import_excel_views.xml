@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============ Wizard Import Excel : Form ============ -->
+    <record id="ssi_wizard_import_excel_view_form" model="ir.ui.view">
+        <field name="name">ssi.wizard.import.excel.form</field>
+        <field name="model">ssi.wizard.import.excel</field>
+        <field name="arch" type="xml">
+            <form string="Import Excel SSI">
+                <group attrs="{'invisible': [('state', '=', 'done')]}">
+                    <group>
+                        <field name="file_data" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                    </group>
+                    <p class="text-muted">
+                        Sélectionnez le fichier Excel (.xlsx) contenant les données SSI.
+                        Le fichier doit comporter les feuilles suivantes :
+                        ETAT GLOBAL, Etat Plans POP, Reserve Tuyauterie,
+                        Etat Réception, ETAT SUPERVISION.
+                    </p>
+                </group>
+                <group attrs="{'invisible': [('state', '!=', 'done')]}">
+                    <field name="result_text" widget="text" readonly="1"
+                           nolabel="1" colspan="2"/>
+                </group>
+                <field name="state" invisible="1"/>
+                <footer>
+                    <button name="action_import" string="Importer"
+                            type="object" class="oe_highlight"
+                            attrs="{'invisible': [('state', '=', 'done')]}"/>
+                    <button string="Fermer" class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============ Wizard Import Excel : Action ============ -->
+    <record id="ssi_wizard_import_excel_action" model="ir.actions.act_window">
+        <field name="name">Import Excel SSI</field>
+        <field name="res_model">ssi.wizard.import.excel</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

@@ -1,2 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_mcp_server_mcp_server,mcp_server.mcp_server,model_mcp_server_mcp_server,base.group_user,1,1,1,1
+
+access_mcp_log_user,mcp.log user,model_mcp_log,base.group_user,1,0,0,0
+access_mcp_log_admin,mcp.log admin,model_mcp_log,base.group_system,1,1,1,1
+
+access_mcp_config_user,mcp.config user,model_mcp_config,base.group_user,1,0,0,0
+access_mcp_config_admin,mcp.config admin,model_mcp_config,base.group_system,1,1,1,1

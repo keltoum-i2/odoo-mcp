@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- MENU PRINCIPAL -->
+    <menuitem id="menu_mcp_root" name="MCP Server" sequence="90"/>
+
+    <!-- LOGS -->
+    <menuitem id="menu_mcp_logs"
+              name="Logs"
+              parent="menu_mcp_root"
+              action="action_mcp_log"/>
+
+    <!-- CONFIG -->
+    <menuitem id="menu_mcp_config"
+              name="Configuration"
+              parent="menu_mcp_root"
+              action="action_mcp_config"/>
+
+</odoo>

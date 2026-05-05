@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============ Report Actions ============ -->
+
+    <record id="ssi_report_pop_fiche" model="ir.actions.report">
+        <field name="name">Fiche POP SSI</field>
+        <field name="model">ssi.pop.site</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">samsic_ssi_pop.report_pop_fiche_template</field>
+        <field name="report_file">samsic_ssi_pop.report_pop_fiche_template</field>
+        <field name="print_report_name">'Fiche_POP_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_ssi_pop_site"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="ssi_report_synthese" model="ir.actions.report">
+        <field name="name">Synthèse Projet SSI</field>
+        <field name="model">ssi.pop.site</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">samsic_ssi_pop.report_synthese_template</field>
+        <field name="report_file">samsic_ssi_pop.report_synthese_template</field>
+        <field name="print_report_name">'Synthese_SSI_POP'</field>
+    </record>
+
+    <record id="ssi_report_reserves" model="ir.actions.report">
+        <field name="name">Réserves Ouvertes</field>
+        <field name="model">ssi.reserve.tuyauterie</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">samsic_ssi_pop.report_reserves_template</field>
+        <field name="report_file">samsic_ssi_pop.report_reserves_template</field>
+        <field name="print_report_name">'Reserves_Ouvertes_SSI'</field>
+        <field name="binding_model_id" ref="model_ssi_reserve_tuyauterie"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="ssi_report_supervision" model="ir.actions.report">
+        <field name="name">État Supervision Réseau</field>
+        <field name="model">ssi.pop.site</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">samsic_ssi_pop.report_supervision_template</field>
+        <field name="report_file">samsic_ssi_pop.report_supervision_template</field>
+        <field name="print_report_name">'Etat_Supervision_SSI'</field>
+        <field name="binding_model_id" ref="model_ssi_pop_site"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <!-- ============ POP Site : Actions (loaded first to avoid forward-ref issues) ============ -->
+        <record id="ssi_pop_site_action" model="ir.actions.act_window">
+            <field name="name">Sites POP</field>
+            <field name="res_model">ssi.pop.site</field>
+            <field name="view_mode">kanban,tree,form,pivot,graph</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Aucun site POP trouvé. Créez-en un ou importez depuis Excel.
+                </p>
+            </field>
+        </record>
+
+        <record id="ssi_pop_site_action_by_zone" model="ir.actions.act_window">
+            <field name="name">Sites POP par Zone</field>
+            <field name="res_model">ssi.pop.site</field>
+            <field name="view_mode">tree,form,kanban</field>
+            <field name="context">{'search_default_group_zone': 1}</field>
+        </record>
+
+        <!-- ============ POP Site : Form ============ -->
+        <record id="ssi_pop_site_view_form" model="ir.ui.view">
+            <field name="name">ssi.pop.site.form</field>
+            <field name="model">ssi.pop.site</field>
+            <field name="arch" type="xml">
+                <form string="Fiche POP">
+                    <header>
+                        <button name="action_generate_report" string="Générer Rapport"
+                                type="object" class="oe_highlight" icon="fa-file-pdf-o"/>
+                        <field name="statut_global" widget="badge"
+                            decoration-success="statut_global == 'ok'"
+                            decoration-danger="statut_global == 'nok'"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="%(ssi_reserve_tuyauterie_action)d" type="action"
+                                    class="oe_stat_button" icon="fa-exclamation-triangle"
+                                    context="{'search_default_pop_id': active_id}">
+                                <field name="reserve_count" widget="statinfo" string="Réserves"/>
+                            </button>
+                        </div>
+                        <widget name="web_ribbon" title="Alerte Extension"
+                                bg_color="bg-warning"
+                                attrs="{'invisible': [('extension_alerte', '=', False)]}"/>
+                        <widget name="web_ribbon" title="Alerte Gaz Vide"
+                                bg_color="bg-danger"
+                                attrs="{'invisible': [('has_gaz_vide_alert', '=', False)]}"/>
+                        <field name="is_readonly_user" invisible="1"/>
+                        <field name="is_name_zone_readonly" invisible="1"/>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Code POP"
+                                    attrs="{'readonly': [('is_name_zone_readonly', '=', True)]}"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="zone_id"
+                                    attrs="{'readonly': [('is_name_zone_readonly', '=', True)]}"/>
+                                <field name="type_pop_id"
+                                    attrs="{'readonly': [('is_name_zone_readonly', '=', True)]}"/>
+                                <field name="technicien_ids"
+                                    widget="many2many_tags"
+                                    domain="[('is_ssi_technician', '=', True), ('zone_ids', 'in', [zone_id])]"
+                                    options="{'no_create': True, 'no_quick_create': True}"
+                                    attrs="{'readonly': [('is_readonly_user', '=', True)]}"/>
+                            </group>
+                            <group>
+                                <group>
+                                    <field name="detection_statut" widget="badge"
+                                    decoration-success="detection_statut == 'ok'"
+                                    decoration-danger="detection_statut == 'nok'"/>
+                                    <field name="extinction_statut_global" widget="badge"
+                                    decoration-success="extinction_statut_global == 'ok'"
+                                    decoration-danger="extinction_statut_global == 'nok'"/>
+                                    <field name="etat_supervision" widget="badge"
+                                        decoration-success="etat_supervision == 'ok'"
+                                        decoration-danger="etat_supervision == 'nok'"/>
+                                </group>
+                                
+                                <field name="has_gaz_vide_alert" invisible="1"/>
+                                <field name="extension_alerte" invisible="1"/>
+                                <field name="active" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <!-- Onglet Détection -->
+                            <page string="Détection" name="detection">
+                                <group>
+                                    <group>
+                                        <field name="detection_installation" widget="radio" options="{'horizontal': true}"/>
+                                        <field name="detection_mise_en_service" widget="radio" options="{'horizontal': true}"/>
+                                    </group>
+                                    <group>
+                                        <field name="detection_statut" widget="badge"
+                                            decoration-success="detection_statut == 'ok'"
+                                            decoration-danger="detection_statut == 'nok'"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <!-- Onglet Extinction -->
+                            <page string="Extinction" name="extinction">
+                                <group>
+                                    <group string="Statuts">
+                                        <field name="extinction_statut_global" widget="badge"
+                                            decoration-success="extinction_statut_global == 'ok'"
+                                            decoration-danger="extinction_statut_global == 'nok'"/>
+                                        <field name="install_tuyauterie_bouteille" widget="radio" options="{'horizontal': true}"/>
+                                        <field name="branchement_bouteille" widget="radio" options="{'horizontal': true}" />
+                                        <field name="necessite_extension" widget="radio" options="{'horizontal': true}" />
+                                        <field name="extension_faite" widget="radio"
+                                            attrs="{'invisible': [('necessite_extension', '!=', 'ok')]}" options="{'horizontal': true}" />
+                                        <field name="extension_alerte" widget="boolean_toggle"
+                                            readonly="1"/>
+                                    </group>
+                                    <group string="Équipements">
+                                        <field name="nb_bouteilles_60kg"/>
+                                        <field name="nb_bouteilles_20kg"/>
+                                        <field name="qte_gaz_kg"/>
+                                        <field name="cage_sonore"/>
+                                        <field name="asservissement_clim"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <!-- Onglet Supervision Réseau (1-à-1 intégré) -->
+                            <page string="Supervision Réseau" name="supervision">
+                                <group col="2">
+                                    <field name="etat_supervision" widget="badge"
+                                        decoration-success="etat_supervision == 'ok'"
+                                        decoration-danger="etat_supervision == 'nok'"/>
+                                </group>
+                                <group>
+                                    <group string="Tests réseau">
+                                        <field name="plan_reseau" widget="radio" options="{'horizontal': true}"/>
+                                        
+                                        <field name="raccordement_ping" widget="radio" options="{'horizontal': true}"/>
+                                        <field name="ping_cote_port" widget="radio" options="{'horizontal': true}"/>
+                                        <field name="ping_cote_tfnet" widget="radio" options="{'horizontal': true}"/>
+                                        <field name="statut_ping" widget="badge"
+                                            decoration-success="statut_ping == 'ok'"
+                                            decoration-danger="statut_ping == 'nok'"/>
+
+                                        <field name="port_10100_30001" widget="radio" options="{'horizontal': true}"/>
+                                        <field name="etat_connecte" widget="badge"
+                                            decoration-success="etat_connecte == 'ok'"
+                                            decoration-danger="etat_connecte == 'nok'"/>
+                                    </group>
+                                    <group string="Identification réseau">
+                                        <field name="adresse_ip"/>
+                                        <field name="metro"/>
+                                        <field name="port"/>
+                                    </group>
+                                </group>
+
+                                <group col="2">
+                                    <field name="commentaire"/>
+                                </group>
+                            </page>
+
+                            <!-- Onglet Plans -->
+                            <page string="Plans" name="plans">
+                                <group>
+                                    <field name="etat_plans_approuves" widget="radio" options="{'horizontal': true}"/>
+                                </group>
+                            </page>
+
+                            <!-- Onglet Réserves Tuyauterie -->
+                            <page string="Réserves Tuyauterie" name="reserves" badge="reserve_count">
+                                <field name="reserve_critique_count" invisible="1"/>
+                                <div class="alert alert-warning" role="alert"
+                                    attrs="{'invisible': [('reserve_critique_count', '=', 0)]}">
+                                    <strong>Réserves critiques : </strong>
+                                    <field name="reserve_critique_count" class="d-inline"/>
+                                </div>
+                                <field name="reserve_ids" mode="tree">
+                                    <tree editable="bottom" decoration-danger="etat_criticite == 'critique'"
+                                        decoration-warning="etat_criticite == 'normal'">
+                                        <field name="name"/>
+                                        <field name="categorie"/>
+                                        <field name="etat_criticite" widget="badge"
+                                            decoration-danger="etat_criticite == 'critique'"
+                                            decoration-warning="etat_criticite == 'normal'"/>
+                                        <field name="state" widget="badge"/>
+                                        <field name="date_constat"/>
+                                        <field name="responsable_id"/>
+                                        <field name="commentaire"/>
+                                        <field name="priority" widget="priority"/>
+                                    </tree>
+                                </field>
+                            </page>
+
+                            <!-- Onglet Réception -->
+                            <page string="Réception" name="reception">
+                                <group>
+                                    <field name="reception_state" widget="radio" options="{'horizontal': true}"/>
+                                </group>
+                            </page>
+
+                            <!-- Commentaires -->
+                            <page string="Notes" name="notes">
+                                <field name="reserves_commentaire" placeholder="Commentaires généraux..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- ============ POP Site : Tree ============ -->
+        <record id="ssi_pop_site_view_tree" model="ir.ui.view">
+            <field name="name">ssi.pop.site.tree</field>
+            <field name="model">ssi.pop.site</field>
+            <field name="arch" type="xml">
+                <tree string="Sites POP – État Global"
+                    decoration-success="statut_global == 'ok'"
+                    decoration-danger="statut_global == 'nok'">
+                    <!-- Identité -->
+                    <field name="zone_id" string="ZI" optional="hide"/>
+                    <field name="name" string="POP"/>
+                    <field name="type_pop_id" string="Type POP" optional="hide"/>
+                    <!-- Statut Global -->
+                    <field name="statut_global" string="Statut Global" widget="badge"
+                        decoration-success="statut_global == 'ok'"
+                        decoration-danger="statut_global == 'nok'"/>
+                    <!-- Détection -->
+                    <field name="detection_installation" string="Installation" widget="badge"
+                        decoration-success="detection_installation == 'ok'"
+                        decoration-danger="detection_installation == 'nok'"
+                        optional="hide"/>
+                    <field name="detection_mise_en_service" string="Mise en service" widget="badge"
+                        decoration-success="detection_mise_en_service == 'ok'"
+                        decoration-danger="detection_mise_en_service == 'nok'"
+                        optional="hide"/>
+                    <field name="detection_statut" string="Statut Détection" widget="badge"
+                        decoration-success="detection_statut == 'ok'"
+                        decoration-danger="detection_statut == 'nok'"
+                        optional="show"/>
+                    <!-- Extinction -->
+                    <field name="extinction_statut_global" string="Statut Extinction" widget="badge"
+                        decoration-success="extinction_statut_global == 'ok'"
+                        decoration-danger="extinction_statut_global == 'nok'"
+                        optional="show"/>
+                    <field name="branchement_bouteille" string="Branchement Bouteille" widget="badge"
+                        decoration-success="branchement_bouteille == 'ok'"
+                        decoration-danger="branchement_bouteille == 'nok'"
+                        optional="hide"/>
+                    <field name="install_tuyauterie_bouteille" string="Install. Tuyauterie" widget="badge"
+                        decoration-success="install_tuyauterie_bouteille == 'ok'"
+                        decoration-danger="install_tuyauterie_bouteille == 'nok'"
+                        optional="hide"/>
+                    <field name="necessite_extension" string="Nécessite Extension" widget="badge"
+                        optional="hide"/>
+                    <field name="extension_faite" string="Extension Faite" widget="badge"
+                        optional="hide"/>
+                    <!-- Supervision -->
+                    <field name="etat_connecte" string="Supervision Connectée" widget="badge"
+                        decoration-success="etat_connecte == 'ok'"
+                        decoration-danger="etat_connecte == 'nok'"
+                        optional="show"/>
+                    <field name="etat_supervision" string="État Supervision" widget="badge"
+                        decoration-success="etat_supervision == 'ok'"
+                        decoration-danger="etat_supervision == 'nok'"
+                        optional="hide"/>
+                    <!-- Réserves & Équipements -->
+                    <field name="reserves_commentaire" string="Réserves" optional="hide"/>
+                    <field name="cage_sonore" string="Cage Sonore" optional="hide"/>
+                    <field name="asservissement_clim" string="Asserv. Clim/CA" optional="hide"/>
+                    <field name="nb_bouteilles_60kg" string="Bout. 60Kg" optional="hide"/>
+                    <field name="nb_bouteilles_20kg" string="Bout. 20Kg" optional="hide"/>
+                    <field name="qte_gaz_kg" string="Qté Gaz (Kg)" optional="hide"/>
+                    <!-- Plans -->
+                    <field name="etat_plans_approuves" string="Plans Approuvés" widget="badge"
+                        decoration-success="etat_plans_approuves == 'ok'"
+                        decoration-danger="etat_plans_approuves == 'nok'"
+                        optional="show"/>
+                    <!-- Compteurs -->
+                    <field name="reserve_count" string="Nb Réserves" optional="hide"/>
+                    <field name="reserve_critique_count" string="Réserves Critiques"
+                        decoration-danger="reserve_critique_count > 0"
+                        optional="hide"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ============ POP Site : Kanban ============ -->
+        <record id="ssi_pop_site_view_kanban" model="ir.ui.view">
+            <field name="name">ssi.pop.site.kanban</field>
+            <field name="model">ssi.pop.site</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="zone_id" class="o_kanban_small_column">
+                    <field name="name"/>
+                    <field name="zone_id"/>
+                    <field name="type_pop_id"/>
+                    <field name="statut_global"/>
+                    <field name="detection_statut"/>
+                    <field name="extinction_statut_global"/>
+                    <field name="etat_connecte"/>
+                    <field name="etat_supervision"/>
+                    <field name="reception_state"/>
+                    <field name="etat_plans_approuves"/>
+                    <field name="color"/>
+                    <field name="reserve_critique_count"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_global_click #{record.statut_global.raw_value == 'ok' ? 'oe_kanban_color_10' : 'oe_kanban_color_1'}">
+                                <div class="oe_kanban_details">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="name"/>
+                                    </strong>
+                                    <div class="text-muted small">
+                                        <i class="fa fa-map-marker" title="Zone"/> <field name="zone_id"/>
+                                    </div>
+                                    <div class="o_kanban_tags_section">
+                                        <span class="badge rounded-pill text-bg-info">
+                                            <field name="type_pop_id"/>
+                                        </span>
+                                    </div>
+                                    <!-- Statuts : ligne 1 (Détection + Extinction) -->
+                                    <div class="d-flex gap-1 mt-1">
+                                        <span t-attf-class="badge flex-fill text-center #{record.detection_statut.raw_value == 'ok' ? 'text-bg-success' : 'text-bg-danger'}">
+                                            Détection: <field name="detection_statut"/>
+                                        </span>
+                                        <span t-attf-class="badge flex-fill text-center #{record.extinction_statut_global.raw_value == 'ok' ? 'text-bg-success' : 'text-bg-danger'}">
+                                            Extinction: <field name="extinction_statut_global"/>
+                                        </span>
+                                    </div>
+                                    <!-- Statuts : ligne 2 (Supervision + Plans) -->
+                                    <div class="d-flex gap-1 mt-1">
+                                        <span t-attf-class="badge flex-fill text-center #{record.etat_connecte.raw_value == 'ok' ? 'text-bg-success' : 'text-bg-danger'}">
+                                            Supervision: <field name="etat_connecte"/>
+                                        </span>
+                                        <span t-attf-class="badge flex-fill text-center #{record.etat_plans_approuves.raw_value == 'ok' ? 'text-bg-success' : 'text-bg-danger'}">
+                                            Plans: <field name="etat_plans_approuves"/>
+                                        </span>
+                                    </div>
+                                    <!-- Statuts : ligne 3 (Réception pleine largeur) -->
+                                    <div class="d-flex mt-1">
+                                        <span t-attf-class="badge w-100 text-center #{record.reception_state.raw_value == 'ok' ? 'text-bg-success' : 'text-bg-danger'}">
+                                            Réception: <field name="reception_state"/>
+                                        </span>
+                                    </div>
+                                    <!-- Réserves critiques (conditionnel, hors grille) -->
+                                    <t t-if="record.reserve_critique_count.raw_value > 0">
+                                        <div class="mt-1">
+                                            <span class="badge text-bg-warning w-100 text-center">
+                                                <field name="reserve_critique_count"/> réserves critiques
+                                            </span>
+                                        </div>
+                                    </t>
+                                    <div class="o_kanban_record_bottom mt-1 d-flex flex-column gap-1">
+                                        <!-- Boutons ligne 1 : Détection + Extinction -->
+                                        <div class="d-flex gap-1">
+                                            <a t-if="record.detection_statut.raw_value != 'ok'"
+                                            type="object" name="action_marquer_detection_ok"
+                                            class="btn btn-sm btn-outline-success flex-fill text-center" role="button">
+                                                <i class="fa fa-check"/> Détect. OK
+                                            </a>
+                                            <a t-if="record.detection_statut.raw_value == 'ok'"
+                                            type="object" name="action_marquer_detection_nok"
+                                            class="btn btn-sm btn-outline-danger flex-fill text-center" role="button">
+                                                <i class="fa fa-times"/> Détect. NOK
+                                            </a>
+                                            <a t-if="record.extinction_statut_global.raw_value != 'ok'"
+                                            type="object" name="action_marquer_extinction_ok"
+                                            class="btn btn-sm btn-outline-success flex-fill text-center" role="button">
+                                                <i class="fa fa-check"/> Extinct. OK
+                                            </a>
+                                            <a t-if="record.extinction_statut_global.raw_value == 'ok'"
+                                            type="object" name="action_marquer_extinction_nok"
+                                            class="btn btn-sm btn-outline-danger flex-fill text-center" role="button">
+                                                <i class="fa fa-times"/> Extinct. NOK
+                                            </a>
+                                        </div>
+                                        <!-- Boutons ligne 2 : Supervision + Plans -->
+                                        <div class="d-flex gap-1">
+                                            <a t-if="record.etat_supervision.raw_value != 'ok'"
+                                            type="object" name="action_marquer_supervision_ok"
+                                            class="btn btn-sm btn-outline-success flex-fill text-center" role="button">
+                                                <i class="fa fa-check"/> Supervis. OK
+                                            </a>
+                                            <a t-if="record.etat_supervision.raw_value == 'ok'"
+                                            type="object" name="action_marquer_supervision_nok"
+                                            class="btn btn-sm btn-outline-danger flex-fill text-center" role="button">
+                                                <i class="fa fa-times"/> Supervis. NOK
+                                            </a>
+                                            <a t-if="record.etat_plans_approuves.raw_value != 'ok'"
+                                            type="object" name="action_marquer_plan_ok"
+                                            class="btn btn-sm btn-outline-success flex-fill text-center" role="button">
+                                                <i class="fa fa-check"/> Plan OK
+                                            </a>
+                                            <a t-if="record.etat_plans_approuves.raw_value == 'ok'"
+                                            type="object" name="action_marquer_plan_nok"
+                                            class="btn btn-sm btn-outline-danger flex-fill text-center" role="button">
+                                                <i class="fa fa-times"/> Plan NOK
+                                            </a>
+                                        </div>
+                                        <!-- Bouton ligne 3 : Réception (pleine largeur) -->
+                                        <div class="d-flex">
+                                            <a t-if="record.reception_state.raw_value != 'ok'"
+                                            type="object" name="action_marquer_reception_ok"
+                                            class="btn btn-sm btn-outline-success w-100 text-center" role="button">
+                                                <i class="fa fa-check"/> Récept. OK
+                                            </a>
+                                            <a t-if="record.reception_state.raw_value == 'ok'"
+                                            type="object" name="action_marquer_reception_nok"
+                                            class="btn btn-sm btn-outline-danger w-100 text-center" role="button">
+                                                <i class="fa fa-times"/> Récept. NOK
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- ============ POP Site : Search ============ -->
+        <record id="ssi_pop_site_view_search" model="ir.ui.view">
+            <field name="name">ssi.pop.site.search</field>
+            <field name="model">ssi.pop.site</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher POP">
+                    <field name="name"/>
+                    <field name="zone_id"/>
+                    <field name="type_pop_id"/>
+                    <filter name="filter_ok" string="Statut OK"
+                            domain="[('statut_global', '=', 'ok')]"/>
+                    <filter name="filter_nok" string="Statut NOK"
+                            domain="[('statut_global', '=', 'nok')]"/>
+                    <separator/>
+                    <filter name="filter_detection_nok" string="Détection NOK"
+                            domain="[('detection_statut', '=', 'nok')]"/>
+                    <filter name="filter_extinction_nok" string="Extinction NOK"
+                            domain="[('extinction_statut_global', '=', 'nok')]"/>
+                    <filter name="filter_supervision_nok" string="Supervision NOK"
+                            domain="[('etat_supervision', '=', 'nok')]"/>
+                    <separator/>
+                    <filter name="filter_reserves_critiques" string="Réserves critiques"
+                            domain="[('reserve_critique_count', '>', 0)]"/>
+                    <filter name="filter_gaz_vide" string="Alerte gaz vide"
+                            domain="[('has_gaz_vide_alert', '=', True)]"/>
+                    <group expand="0" string="Regrouper par">
+                        <filter name="group_zone" string="Zone"
+                                context="{'group_by': 'zone_id'}"/>
+                        <filter name="group_type" string="Type POP"
+                                context="{'group_by': 'type_pop_id'}"/>
+                        
+                        <filter name="group_detection" string="Statut Détection"
+                                context="{'group_by': 'detection_statut'}"/>
+                        <filter name="group_extinction" string="Statut Extinction"
+                                context="{'group_by': 'extinction_statut_global'}"/>
+                        <filter name="group_supervision" string="Statut Supervision"
+                                context="{'group_by': 'etat_supervision'}"/>
+                        <filter name="group_reception" string="Réception"
+                                context="{'group_by': 'reception_state'}"/>
+                        <filter name="group_plans" string="Plans Approuvés"
+                                context="{'group_by': 'etat_plans_approuves'}"/>
+                        <filter name="group_statut_global" string="Statut Global"
+                                context="{'group_by': 'statut_global'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ============ POP Site : Pivot ============ -->
+        <record id="ssi_pop_site_view_pivot" model="ir.ui.view">
+            <field name="name">ssi.pop.site.pivot</field>
+            <field name="model">ssi.pop.site</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse POP">
+                    <field name="zone_id" type="row"/>
+                    <field name="type_pop_id" type="row"/>
+                    <field name="statut_global" type="col"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- ============ POP Site : Graph (barre empilée OK/NOK par zone) ============ -->
+        <record id="ssi_pop_site_view_graph" model="ir.ui.view">
+            <field name="name">ssi.pop.site.graph</field>
+            <field name="model">ssi.pop.site</field>
+            <field name="arch" type="xml">
+                <graph string="Statut par Zone" type="bar" stacked="1">
+                    <field name="zone_id"/>
+                    <field name="statut_global" type="col"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- ============ POP Site : Graph Pie (répartition par type POP) ============ -->
+        <record id="ssi_pop_site_view_graph_pie" model="ir.ui.view">
+            <field name="name">ssi.pop.site.graph.pie</field>
+            <field name="model">ssi.pop.site</field>
+            <field name="arch" type="xml">
+                <graph string="Répartition par Type POP" type="pie">
+                    <field name="type_pop_id"/>
+                </graph>
+            </field>
+        </record>
+</odoo>

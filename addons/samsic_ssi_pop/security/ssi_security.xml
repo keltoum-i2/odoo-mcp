@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============ Catégorie ============ -->
+    <record id="module_category_ssi_pop" model="ir.module.category">
+        <field name="name">SSI POP INWI</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <!-- ============ Groupes de sécurité ============ -->
+    <record id="group_ssi_reader" model="res.groups">
+        <field name="name">SSI – Lecteur</field>
+        <field name="category_id" ref="module_category_ssi_pop"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_ssi_technician" model="res.groups">
+        <field name="name">SSI – Technicien</field>
+        <field name="category_id" ref="module_category_ssi_pop"/>
+        <field name="implied_ids" eval="[(4, ref('group_ssi_reader'))]"/>
+    </record>
+
+    <record id="group_ssi_supervisor" model="res.groups">
+        <field name="name">SSI – Superviseur Zone</field>
+        <field name="category_id" ref="module_category_ssi_pop"/>
+        <field name="implied_ids" eval="[(4, ref('group_ssi_technician'))]"/>
+    </record>
+
+    <record id="group_ssi_manager" model="res.groups">
+        <field name="name">SSI – Chef de Projet</field>
+        <field name="category_id" ref="module_category_ssi_pop"/>
+        <field name="implied_ids" eval="[(4, ref('group_ssi_supervisor'))]"/>
+    </record>
+
+    <record id="group_ssi_admin" model="res.groups">
+        <field name="name">SSI – Administrateur</field>
+        <field name="category_id" ref="module_category_ssi_pop"/>
+        <field name="implied_ids" eval="[(4, ref('group_ssi_manager'))]"/>
+    </record>
+
+    <!-- ============ Record Rules ============ -->
+
+    <!-- Technicien : accès uniquement aux POP de ses zones assignées -->
+    <record id="ssi_pop_site_rule_technician" model="ir.rule">
+        <field name="name">SSI POP – Technicien</field>
+        <field name="model_id" ref="model_ssi_pop_site"/>
+        <field name="domain_force">[('zone_id', 'in', user.zone_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_ssi_technician'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Superviseur Zone : accès uniquement aux POP de sa zone -->
+    <record id="ssi_pop_site_rule_supervisor" model="ir.rule">
+        <field name="name">SSI POP – Superviseur Zone</field>
+        <field name="model_id" ref="model_ssi_pop_site"/>
+        <field name="domain_force">[('zone_id', 'in', user.zone_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_ssi_supervisor'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Chef de Projet et Admin : accès à tous les POP -->
+    <record id="ssi_pop_site_rule_manager" model="ir.rule">
+        <field name="name">SSI POP – Chef de Projet</field>
+        <field name="model_id" ref="model_ssi_pop_site"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_ssi_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Plan POP : technicien via zone POP -->
+    <record id="ssi_plan_pop_rule_technician" model="ir.rule">
+        <field name="name">SSI Plan POP – Technicien</field>
+        <field name="model_id" ref="model_ssi_plan_pop"/>
+        <field name="domain_force">[('pop_id.zone_id', 'in', user.zone_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_ssi_technician'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Plan POP : superviseur zone via POP -->
+    <record id="ssi_plan_pop_rule_supervisor" model="ir.rule">
+        <field name="name">SSI Plan POP – Superviseur Zone</field>
+        <field name="model_id" ref="model_ssi_plan_pop"/>
+        <field name="domain_force">[('pop_id.zone_id', 'in', user.zone_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_ssi_supervisor'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="ssi_plan_pop_rule_manager" model="ir.rule">
+        <field name="name">SSI Plan POP – Chef de Projet</field>
+        <field name="model_id" ref="model_ssi_plan_pop"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_ssi_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Réserves Tuyauterie : technicien via zone POP -->
+    <record id="ssi_reserve_tuyauterie_rule_technician" model="ir.rule">
+        <field name="name">SSI Réserve – Technicien</field>
+        <field name="model_id" ref="model_ssi_reserve_tuyauterie"/>
+        <field name="domain_force">[('pop_id.zone_id', 'in', user.zone_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_ssi_technician'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Réserves Tuyauterie : superviseur zone via POP -->
+    <record id="ssi_reserve_tuyauterie_rule_supervisor" model="ir.rule">
+        <field name="name">SSI Réserve – Superviseur Zone</field>
+        <field name="model_id" ref="model_ssi_reserve_tuyauterie"/>
+        <field name="domain_force">[('pop_id.zone_id', 'in', user.zone_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_ssi_supervisor'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="ssi_reserve_tuyauterie_rule_manager" model="ir.rule">
+        <field name="name">SSI Réserve – Chef de Projet</field>
+        <field name="model_id" ref="model_ssi_reserve_tuyauterie"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_ssi_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <!-- Réception : technicien via zone POP (lecture seule) -->
+    <record id="ssi_reception_rule_technician" model="ir.rule">
+        <field name="name">SSI Réception – Technicien</field>
+        <field name="model_id" ref="model_ssi_reception"/>
+        <field name="domain_force">[('pop_id.zone_id', 'in', user.zone_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_ssi_technician'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Réception : superviseur zone via POP -->
+    <record id="ssi_reception_rule_supervisor" model="ir.rule">
+        <field name="name">SSI Réception – Superviseur Zone</field>
+        <field name="model_id" ref="model_ssi_reception"/>
+        <field name="domain_force">[('pop_id.zone_id', 'in', user.zone_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_ssi_supervisor'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="ssi_reception_rule_manager" model="ir.rule">
+        <field name="name">SSI Réception – Chef de Projet</field>
+        <field name="model_id" ref="model_ssi_reception"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_ssi_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+</odoo>

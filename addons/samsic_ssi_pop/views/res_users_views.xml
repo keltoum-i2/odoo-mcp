@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Extension du formulaire utilisateur Odoo pour afficher les zones
+        d'intervention SSI.
+
+        Ce champ est OBLIGATOIRE pour le rôle "Superviseur Zone" :
+        sans zone assignée, l'utilisateur ne voit aucun site POP
+        (la règle d'accès filtre sur user.zone_ids.ids).
+
+        L'onglet est visible uniquement des Chefs de Projet et Administrateurs
+        afin d'éviter qu'un superviseur modifie lui-même ses propres accès.
+    -->
+    <record id="view_users_form_ssi_pop_zones" model="ir.ui.view">
+        <field name="name">res.users.form.ssi.pop.zones</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='access_rights']" position="after">
+                <page string="SSI POP – Zones" name="ssi_pop_zones"
+                      groups="samsic_ssi_pop.group_ssi_manager">
+                    <group>
+                        <group string="Zones d'intervention assignées">
+                            <field name="zone_ids"
+                                   nolabel="1"
+                                   widget="many2many_tags"
+                                   options="{'no_create': True, 'no_quick_create': True}"
+                                   help="Zones visibles par cet utilisateur (Technicien ou Superviseur Zone). Sans zone assignée, l'utilisateur ne verra aucun site POP dans sa périmètre."/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info small" role="alert">
+                        <strong>Rôles concernés :</strong>
+                        Ce paramètre s'applique aux rôles <em>Technicien</em> et <em>Superviseur Zone</em>.
+                        Un Technicien ne verra que les POPs de ses zones assignées.
+                        Un Superviseur Zone ne pourra intervenir que sur ces mêmes zones.
+                    </div>
+                    <div class="alert alert-warning" role="alert"
+                         attrs="{'invisible': [('zone_ids', '!=', [])]}">
+                        <strong>Attention :</strong>
+                        Aucune zone n'est assignée. Si le rôle est <em>Technicien</em> ou
+                        <em>Superviseur Zone</em>, l'utilisateur ne verra aucun site POP.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

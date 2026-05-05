@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============ Réserve : Action (loaded first for cross-file refs) ============ -->
+    <record id="ssi_reserve_tuyauterie_action" model="ir.actions.act_window">
+        <field name="name">Réserves Tuyauterie</field>
+        <field name="res_model">ssi.reserve.tuyauterie</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="context">{'search_default_filter_ouvertes': 1}</field>
+    </record>
+
+    <!-- ============ Réserve : Form ============ -->
+    <record id="ssi_reserve_tuyauterie_view_form" model="ir.ui.view">
+        <field name="name">ssi.reserve.tuyauterie.form</field>
+        <field name="model">ssi.reserve.tuyauterie</field>
+        <field name="arch" type="xml">
+            <form string="Réserve Tuyauterie">
+                <header>
+                    <button name="action_en_cours" string="En cours"
+                            type="object" class="oe_highlight"
+                            attrs="{'invisible': [('state', '!=', 'ouverte')]}"/>
+                    <button name="action_resoudre" string="Résoudre"
+                            type="object" class="oe_highlight"
+                            attrs="{'invisible': [('state', '!=', 'en_cours')]}"
+                            groups="samsic_ssi_pop.group_ssi_supervisor"/>
+                    <button name="action_annuler" string="Annuler"
+                            type="object"
+                            attrs="{'invisible': [('state', 'in', ['resolue', 'annulee'])]}"/>
+                    <button name="action_rouvrir" string="Rouvrir"
+                            type="object"
+                            attrs="{'invisible': [('state', 'not in', ['resolue', 'annulee'])]}"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="ouverte,en_cours,resolue"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="pop_id"/>
+                            <field name="name"/>
+                            <field name="categorie"/>
+                            <field name="etat_criticite" widget="selection"
+                                attrs="{'readonly': [('state', '!=', 'ouverte')]}"
+                                decoration-danger="etat_criticite == 'critique'"
+                                decoration-warning="etat_criticite == 'normal'"/>
+                        </group>
+                        <group>
+                            <field name="date_constat"/>
+                            <field name="date_resolution"/>
+                            <field name="date_intervention"/>
+                            <field name="responsable_id"/>
+                            <field name="priority" widget="priority"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="commentaire"/>
+                    </group>
+                    <group string="Photos">
+                        <field name="photo_ids" widget="many2many_binary" nolabel="1"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============ Réserve : Tree ============ -->
+    <record id="ssi_reserve_tuyauterie_view_tree" model="ir.ui.view">
+        <field name="name">ssi.reserve.tuyauterie.tree</field>
+        <field name="model">ssi.reserve.tuyauterie</field>
+        <field name="arch" type="xml">
+            <tree string="Réserves Tuyauterie"
+                  decoration-danger="etat_criticite == 'critique'"
+                  decoration-warning="etat_criticite == 'normal' and state in ('ouverte', 'en_cours')">
+                <field name="pop_id"/>
+                <field name="zone_id"/>
+                <field name="name"/>
+                <field name="categorie"/>
+                <field name="etat_criticite" widget="badge"
+                       decoration-danger="etat_criticite == 'critique'"
+                       decoration-warning="etat_criticite == 'normal'"/>
+                <field name="state" widget="badge"/>
+                <field name="date_intervention"/>
+                <field name="responsable_id"/>
+                <field name="priority" widget="priority"/>
+                <field name="commentaire" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ============ Réserve : Kanban ============ -->
+    <record id="ssi_reserve_tuyauterie_view_kanban" model="ir.ui.view">
+        <field name="name">ssi.reserve.tuyauterie.kanban</field>
+        <field name="model">ssi.reserve.tuyauterie</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="pop_id"/>
+                <field name="etat_criticite"/>
+                <field name="state"/>
+                <field name="priority"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_card oe_kanban_global_click #{record.etat_criticite.raw_value == 'critique' ? 'oe_kanban_color_1' : 'oe_kanban_color_3'}">
+                            <div class="oe_kanban_details">
+                                <strong><field name="name"/></strong>
+                                <div><field name="pop_id"/></div>
+                                <div>
+                                    <field name="priority" widget="priority"/>
+                                    <span t-attf-class="badge #{record.etat_criticite.raw_value == 'critique' ? 'text-bg-danger' : 'text-bg-warning'}">
+                                        <field name="etat_criticite"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ============ Réserve : Search ============ -->
+    <record id="ssi_reserve_tuyauterie_view_search" model="ir.ui.view">
+        <field name="name">ssi.reserve.tuyauterie.search</field>
+        <field name="model">ssi.reserve.tuyauterie</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher Réserves">
+                <field name="pop_id"/>
+                <field name="name"/>
+                <filter name="filter_ouvertes" string="Ouvertes"
+                        domain="[('state', 'in', ['ouverte', 'en_cours'])]"/>
+                <filter name="filter_critiques" string="Critiques"
+                        domain="[('etat_criticite', '=', 'critique')]"/>
+                <filter name="filter_resolues" string="Résolues"
+                        domain="[('state', '=', 'resolue')]"/>
+                <group expand="0" string="Regrouper par">
+                    <filter name="group_zone" string="Zone"
+                            context="{'group_by': 'zone_id'}"/>
+                    <filter name="group_pop" string="POP"
+                            context="{'group_by': 'pop_id'}"/>
+                    <filter name="group_criticite" string="Criticité"
+                            context="{'group_by': 'etat_criticite'}"/>
+                    <filter name="group_categorie" string="Catégorie"
+                            context="{'group_by': 'categorie'}"/>
+                    <filter name="group_state" string="État"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+</odoo>

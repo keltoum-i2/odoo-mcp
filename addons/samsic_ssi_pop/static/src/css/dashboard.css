@@ -1,0 +1,254 @@
+.o_ssi_dashboard {
+    padding: 20px;
+    background-color: #f8f9fa;
+    min-height: 100%;
+    overflow-y: auto;
+    height: 100%;
+}
+
+/* Force le conteneur parent Odoo à permettre le scroll */
+.o_action_manager .o_action .o_ssi_dashboard {
+    overflow-y: auto;
+    max-height: calc(100vh - 46px);
+    padding-bottom: 40px;
+}
+
+.o_ssi_dashboard_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.o_ssi_dashboard_header h2 {
+    margin: 0;
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.o_ssi_filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* KPI Tiles */
+.o_ssi_kpi_row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.o_ssi_kpi_tile {
+    flex: 1 1 180px;
+    max-width: 220px;
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.o_ssi_kpi_tile:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.o_ssi_kpi_title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.o_ssi_kpi_value {
+    margin-bottom: 8px;
+}
+
+.o_ssi_kpi_count {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.o_ssi_kpi_total {
+    font-size: 14px;
+    color: #adb5bd;
+}
+
+.o_ssi_kpi_progress {
+    height: 6px;
+    border-radius: 3px;
+}
+
+/* Table section */
+.o_ssi_table_section {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.o_ssi_table_section h4 {
+    margin-bottom: 16px;
+    color: #2c3e50;
+}
+
+/* NOK / Reserves sections */
+.o_ssi_nok_section,
+.o_ssi_reserves_section {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.o_ssi_nok_list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.o_ssi_nok_list .list-group-item {
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.o_ssi_nok_list .list-group-item:hover {
+    background-color: #e9ecef;
+}
+
+/* ── Conformite chain section ── */
+.o_ssi_conformite_section {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.o_ssi_conformite_section h4 {
+    color: #2c3e50;
+    margin-bottom: 4px;
+}
+
+.o_ssi_chain {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 8px 0;
+}
+
+.o_ssi_chain_op {
+    font-size: 22px;
+    font-weight: 700;
+    color: #6c757d;
+    padding: 0 2px;
+    flex-shrink: 0;
+}
+
+.o_ssi_chain_block {
+    flex: 1 1 130px;
+    max-width: 170px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    padding: 12px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.o_ssi_chain_block:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.o_ssi_chain_block_wide {
+    flex: 1 1 190px;
+    max-width: 240px;
+}
+
+.o_ssi_chain_result {
+    border-width: 3px;
+}
+
+.o_ssi_chain_block_label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6c757d;
+    margin-bottom: 6px;
+}
+
+.o_ssi_chain_block_value {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 3px;
+}
+
+.o_ssi_chain_block_denom {
+    font-size: 14px;
+    font-weight: 400;
+    color: #adb5bd;
+}
+
+.o_ssi_chain_block_pct {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.o_ssi_chain_divider {
+    margin: 8px 0;
+    opacity: 0.3;
+}
+
+.o_ssi_chain_sub {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.o_ssi_chain_sub_item {
+    cursor: pointer;
+    text-align: center;
+}
+
+.o_ssi_chain_sub_item .badge {
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.o_ssi_chain_sub_sep {
+    color: #adb5bd;
+    font-size: 12px;
+}
+
+/* State colors for chain blocks */
+.o_ssi_chain_ok {
+    background-color: #d1e7dd;
+    border-color: #0f5132;
+}
+.o_ssi_chain_ok .o_ssi_chain_block_value { color: #0f5132; }
+.o_ssi_chain_ok .o_ssi_chain_block_pct { color: #198754; }
+
+.o_ssi_chain_warn {
+    background-color: #fff3cd;
+    border-color: #664d03;
+}
+.o_ssi_chain_warn .o_ssi_chain_block_value { color: #664d03; }
+.o_ssi_chain_warn .o_ssi_chain_block_pct { color: #e6820a; }
+
+.o_ssi_chain_nok {
+    background-color: #f8d7da;
+    border-color: #842029;
+}
+.o_ssi_chain_nok .o_ssi_chain_block_value { color: #842029; }
+.o_ssi_chain_nok .o_ssi_chain_block_pct { color: #dc3545; }
